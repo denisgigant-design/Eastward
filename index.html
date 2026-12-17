@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>EASTWARD Parfums — The Sacred Collection</title>
+<meta name="description" content="Four biblical eras interpreted in extrait de parfum. Explore the scents and their sculpted flacons in 3D.">
+<meta name="theme-color" content="#110d08"><link rel="preload" href="day.webp" as="image" media="(min-aspect-ratio:4/5)"><link rel="preload" as="font" href="serif.woff2" crossorigin>
+<link rel="icon" href="emblem.svg"><link rel="stylesheet" href="style.css?v=original9"><link rel="stylesheet" href="worlds.css?v=1"></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 48 48"><path d="M24 0 26 18 39 9 30 22 48 24 30 26 39 39 26 30 24 48 22 30 9 39 18 26 0 24 18 22 9 9 22 18Z" fill="currentColor" stroke="none"/><circle cx="24" cy="24" r="13" stroke-width=".7"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.3A9.2 9.2 0 0 1 9.7 3.1a9.2 9.2 0 1 0 11.2 11.2Z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4.6 7.3h14.8l1.2 14H3.4z M8.7 9.5V5.8a3.3 3.3 0 0 1 6.6 0v3.7"/></symbol>
+<symbol id="adjust" viewBox="0 0 24 24"><path d="M3 5h10m4 0h4M3 12h4m4 0h10M3 19h8m4 0h6"/><circle cx="15" cy="5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="13" cy="19" r="2"/></symbol>
+<symbol id="spin" viewBox="0 0 24 24"><path d="M8 5C-3 7 0 16 11 16h3m-3-3 3 3-3 3m5-14c7 2 9 7 3 9"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m2 6 10-4 10 4v11l-10 5-10-5zM2 6l10 5 10-5M12 11v11M7 4l10 5v4"/></symbol>
+<symbol id="cap" viewBox="0 0 24 24"><path d="M7 10V4Q7 2 9 2h6q2 0 2 2v6zm3 6v-3h4v3M5 22v-4q0-2 2-2h10q2 0 2 2v4z"/></symbol>
+<symbol id="spray" viewBox="0 0 24 24"><path d="M3 22v-9q0-2 2-2h7q2 0 2 2v9zM6 11V7h5v4M5 5h7M8 5v2m7-3h.1m3-1h.1M21 1h.1M15 6h.1M18 7h.1M21 9h.1M21 5h.1"/></symbol>
+</defs></svg>
+<header><button id="hamb" aria-label="Menu"><i></i><i></i></button><a class="brand" href="#collection"><img src="wordmark.png" alt="EASTWARD Parfums"></a>
+<nav><a href="#collection">Collection</a><button id="frags" aria-expanded="false">Fragrances <span></span></button><a href="#discovery">Discovery Set</a><a href="#sacred-worlds">3D Worlds</a></nav>
+<div class="tools"><div class="switch"><button aria-label="Day" aria-pressed="true"><svg><use href="#sun"/></svg></button><button aria-label="Night" aria-pressed="false"><svg><use href="#moon"/></svg></button></div>
+<button id="basket" aria-label="Open basket"><svg><use href="#bag"/></svg><b>0</b></button></div>
+<div id="menu" class="surface" hidden></div></header>
+<main><section class="stage hero" id="collection">
+<div class="wall dawn"></div><div class="wall dusk"></div>
+<div class="headline"><h1>The <em>Sacred</em> Collection</h1></div>
+<div class="theatre"></div>
+<div id="lidTools"><button id="heroCap"><i><svg viewBox="0 0 20 20"><path d="M5 10l5-5 5 5M10 5v11"/></svg></i><span>Lift cap</span></button>
+<button hidden id="heroSpray" class="toggle"><svg><use href="#spray"/></svg>Spray</button></div>
+<div class="dock"><div class="product"><button class="arrow" id="prev" aria-label="Previous fragrance"><svg viewBox="0 0 44 24"><path d="M43 12H2M13 2 2 12l11 10"/></svg></button>
+<div id="intro" aria-live="polite"></div><button class="arrow" id="next" aria-label="Next fragrance"><svg viewBox="0 0 44 24"><path d="M1 12h41M31 2l11 10-11 10"/></svg></button></div>
+<p id="scentNotes"></p><div class="purchase"><span>75 ml</span><button class="buy" id="heroBuy" data-i="0">Add to bag <i></i> €165</button></div>
+<a id="explore" href="#edena">Explore Edena</a></div>
+<label class="lightTrack" for="lightAngle">Move light<input id="lightAngle" type="range" min="-100" max="100" step="1" value="0" aria-label="Move inspection light"></label>
+<button id="inspect" aria-pressed="false" class="toggle"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15.2 15.2 21 21M7 10h6M10 7v6"/></svg><span>Inspect</span></button><button id="turn"><svg><use href="#spin"/></svg>Drag to rotate</button><div id="dots"></div>
+</section></main>
+<section class="worlds" id="sacred-worlds" aria-labelledby="worlds-heading">
+ <div class="worlds-mast"><div><p class="worlds-kicker">EASTWARD ATELIER / FIVE INSTALLATIONS</p><h2 id="worlds-heading">The Sacred <em>Worlds</em></h2></div><p>The original flacons, placed in five new environments. Choose a world and see what moves when you touch it.</p></div>
+ <div class="worlds-index" role="group" aria-label="Choose a 3D world"></div>
+ <article class="world-stage" aria-labelledby="world-title">
+  <div class="worlds-art" tabindex="0" aria-label="Scene view. Drag or use the left and right arrow keys to turn.">
+   <div class="worlds-still" aria-hidden="true"><div class="worlds-back"></div><div class="worlds-aura"></div><div class="worlds-floor"></div><div class="worlds-forms"></div><div class="worlds-objects"></div></div>
+   <div class="worlds-canvas" aria-hidden="true"></div>
+  </div>
+  <div class="worlds-info"><p class="worlds-kicker" id="world-mark"></p><h3 id="world-title"></h3><p id="world-line"></p>
+   <div class="worlds-actions"><button type="button" class="world-action" aria-pressed="false"></button><a class="world-origin"></a></div>
+  </div>
+  <div class="worlds-mode" role="status">Loading scene…</div>
+  <div class="worlds-turn" role="group" aria-label="Rotate scene"><button type="button" data-turn="-1" aria-label="Turn left">←</button><button type="button" data-turn="1" aria-label="Turn right">→</button></div>
+ </article>
+ <noscript>Turn on JavaScript to explore these interactive scenes.</noscript>
+</section>
+<footer><a href="#collection" class="brand"><img src="wordmark.png" alt="EASTWARD Parfums"></a><a href="#collection">Collection</a><a href="#discovery">Discovery Set</a><a href="#sacred-worlds">3D Worlds</a><button id="models">3D models</button></footer>
+<button id="light" title="Lighting controls" aria-label="Lighting controls"><svg><use href="#adjust"/></svg></button>
+<aside id="studio" class="surface" hidden><div class="row"><button id="studioPrev" aria-label="Previous bottle">←</button><h3>Lighting <small></small></h3><button id="studioNext" aria-label="Next bottle">→</button><button class="x" aria-label="Close lighting">×</button></div><div id="groups"></div><div id="sliders"></div><div class="row"><button id="reset">Reset</button><button id="copy">Copy</button><button id="save">Save preset</button></div></aside>
+<dialog id="drawer"><div class="row"><h3>Your basket</h3><button class="x" aria-label="Close">×</button></div><div id="cart"></div></dialog>
+<dialog id="library"><div class="row"><h3>3D models</h3><button class="x" aria-label="Close">×</button></div><p>Download each flacon and its case as a GLB.</p><div id="files"></div></dialog>
+<div id="gift" hidden><div class="parcel"><div class="sack back"></div><div class="fold"></div><img alt=""><div class="sack front"><i></i></div></div></div><div id="status" role="status"></div>
+<script type="module" src="shop.js?v=edena-light10"></script><script type="module" src="worlds-ui.js?v=1"></script></body></html>
