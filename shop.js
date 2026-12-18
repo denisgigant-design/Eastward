@@ -41,20 +41,252 @@ const looks=[
  {Key:106,Fill:104,Rim:95,'Spot warmth':128,'HDR light':105,Liquid:105,'Liquid opacity':94},
  {Key:116,Fill:101,Rim:116,'Spot warmth':113,'HDR light':117,Liquid:109,'Liquid opacity':94},
  {Key:115,Fill:124,Rim:136,'Spot warmth':37,'HDR light':118,Liquid:132,'Liquid opacity':93}]
-// Published from the opening Collection · Edena export. Keep material and motion controls independent.
-const collectionLight=Object.freeze({
- 'HDR light':200,Key:200,'Key angle':108,'Key height':43,Fill:150,Rim:124,Exposure:113,Backdrop:99,
- Spotlight:100,'Spot height':100,'Spot width':100,'Spot warmth':85,'Light hold':100,
- 'Shadow depth':100,Shadows:100,'Shadow softness':100,Reflection:100
-})
-const lightPresetKey=k=>'edena-light-v1-'+k
-const basePreset=i=>({...defaults,...looks[i],...collectionLight})
-const preset=(i,k)=>({
- ...basePreset(i),
- // Prior saves keep everything except the lighting superseded by this site-wide preset.
- ...Object.fromEntries(Object.entries(safeGet(k,{})).filter(([key])=>Object.hasOwn(defaults,key)&&!Object.hasOwn(collectionLight,key))),
- ...safeGet(lightPresetKey(k),{})
-})
+const publishedLighting={"HDR light": 200, "Key": 200, "Key angle": 108, "Key height": 43, "Fill": 150, "Rim": 124, "Exposure": 113, "Backdrop": 99, "Spot warmth": 85}
+const publishedLooks={
+  "collection-edena": {
+    "Liquid motion": 200,
+    "Glass": 200,
+    "Liquid": 51,
+    "Smoke": 23,
+    "Smoke speed": 60,
+    "Smoke height": 200,
+    "Turbulence": 200,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 100,
+    "Cap lift": 100,
+    "Glass clarity": 200,
+    "Liquid saturation": 200,
+    "Liquid opacity": 200,
+    "Box sheen": 100,
+    "Cap spin": 100
+  },
+  "collection-sinai": {
+    "Liquid motion": 200,
+    "Glass": 200,
+    "Liquid": 115,
+    "Smoke": 27,
+    "Smoke speed": 51,
+    "Smoke height": 195,
+    "Turbulence": 0,
+    "Spray mist": 200,
+    "Spray spread": 68,
+    "Note count": 99,
+    "Note size": 125,
+    "Spin speed": 140,
+    "Cap lift": 100,
+    "Glass clarity": 200,
+    "Liquid saturation": 115,
+    "Liquid opacity": 136,
+    "Box sheen": 100,
+    "Cap spin": 100
+  },
+  "collection-sheba": {
+    "Liquid motion": 200,
+    "Glass": 200,
+    "Liquid": 60,
+    "Smoke": 100,
+    "Smoke speed": 100,
+    "Smoke height": 100,
+    "Turbulence": 100,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 138,
+    "Cap lift": 100,
+    "Glass clarity": 200,
+    "Liquid saturation": 128,
+    "Liquid opacity": 200,
+    "Box sheen": 100,
+    "Cap spin": 100
+  },
+  "collection-patmos": {
+    "Liquid motion": 200,
+    "Glass": 190,
+    "Liquid": 200,
+    "Smoke": 38,
+    "Smoke speed": 67,
+    "Smoke height": 200,
+    "Turbulence": 4,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 131,
+    "Cap lift": 153,
+    "Glass clarity": 200,
+    "Liquid saturation": 200,
+    "Liquid opacity": 200,
+    "Box sheen": 148,
+    "Cap spin": 161
+  },
+  "edena": {
+    "Liquid motion": 200,
+    "Glass": 200,
+    "Liquid": 89,
+    "Smoke": 30,
+    "Smoke speed": 53,
+    "Smoke height": 200,
+    "Turbulence": 0,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 100,
+    "Cap lift": 100,
+    "Glass clarity": 200,
+    "Liquid saturation": 200,
+    "Liquid opacity": 200,
+    "Box sheen": 31,
+    "Cap spin": 100
+  },
+  "sinai": {
+    "Liquid motion": 200,
+    "Glass": 200,
+    "Liquid": 146,
+    "Smoke": 27,
+    "Smoke speed": 45,
+    "Smoke height": 200,
+    "Turbulence": 0,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 100,
+    "Cap lift": 100,
+    "Glass clarity": 200,
+    "Liquid saturation": 117,
+    "Liquid opacity": 118,
+    "Box sheen": 57,
+    "Cap spin": 100
+  },
+  "sheba": {
+    "Liquid motion": 200,
+    "Glass": 200,
+    "Liquid": 50,
+    "Smoke": 32,
+    "Smoke speed": 26,
+    "Smoke height": 200,
+    "Turbulence": 0,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 100,
+    "Cap lift": 100,
+    "Glass clarity": 187,
+    "Liquid saturation": 200,
+    "Liquid opacity": 200,
+    "Box sheen": 27,
+    "Cap spin": 100
+  },
+  "patmos": {
+    "Liquid motion": 100,
+    "Glass": 100,
+    "Liquid": 132,
+    "Smoke": 100,
+    "Smoke speed": 100,
+    "Smoke height": 100,
+    "Turbulence": 100,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 100,
+    "Cap lift": 100,
+    "Glass clarity": 100,
+    "Liquid saturation": 100,
+    "Liquid opacity": 93,
+    "Box sheen": 100,
+    "Cap spin": 100
+  },
+  "mini-edena": {
+    "Liquid motion": 200,
+    "Glass": 200,
+    "Liquid": 200,
+    "Smoke": 100,
+    "Smoke speed": 100,
+    "Smoke height": 100,
+    "Turbulence": 100,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 100,
+    "Cap lift": 100,
+    "Glass clarity": 200,
+    "Liquid saturation": 200,
+    "Liquid opacity": 116,
+    "Box sheen": 100,
+    "Cap spin": 100
+  },
+  "mini-sinai": {
+    "Liquid motion": 200,
+    "Glass": 200,
+    "Liquid": 200,
+    "Smoke": 100,
+    "Smoke speed": 100,
+    "Smoke height": 100,
+    "Turbulence": 100,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 100,
+    "Cap lift": 100,
+    "Glass clarity": 200,
+    "Liquid saturation": 200,
+    "Liquid opacity": 113,
+    "Box sheen": 100,
+    "Cap spin": 100
+  },
+  "mini-sheba": {
+    "Liquid motion": 100,
+    "Glass": 186,
+    "Liquid": 184,
+    "Smoke": 100,
+    "Smoke speed": 100,
+    "Smoke height": 100,
+    "Turbulence": 100,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 100,
+    "Cap lift": 100,
+    "Glass clarity": 173,
+    "Liquid saturation": 200,
+    "Liquid opacity": 124,
+    "Box sheen": 100,
+    "Cap spin": 100
+  },
+  "mini-patmos": {
+    "Liquid motion": 200,
+    "Glass": 200,
+    "Liquid": 200,
+    "Smoke": 100,
+    "Smoke speed": 100,
+    "Smoke height": 100,
+    "Turbulence": 100,
+    "Spray mist": 100,
+    "Spray spread": 100,
+    "Note count": 100,
+    "Note size": 100,
+    "Spin speed": 100,
+    "Cap lift": 100,
+    "Glass clarity": 200,
+    "Liquid saturation": 200,
+    "Liquid opacity": 200,
+    "Box sheen": 100,
+    "Cap spin": 100
+  }
+}
+const lightPresetKey=k=>'sacred-v12-'+k
+const basePreset=k=>({...defaults,...publishedLighting,...publishedLooks[k]})
+const preset=(i,k)=>({...basePreset(k),...safeGet(lightPresetKey(k),{})})
 const clip=x=>Math.min(1,Math.max(0,x)),mod=i=>(i%4+4)%4
 const stages=all('.stage').map((el,a)=>{
  let i=a-1,area=$('.theatre',el),p=products[i],items=i<0||i===4?[0,1,2,3]:[i]
@@ -356,7 +588,7 @@ window.addEventListener('resize',()=>{for(const k of ['left','top','right','bott
 $('#studio .x').onclick=closeStudio
 const storeKey=o=>o.index<0?'collection-'+products[o.focus].id:o.index===4?'mini-'+products[o.selected].id:o.el.id
 $('#save').onclick=()=>say(put(lightPresetKey(storeKey(active)),active.config)?products[active.selected].name+' preset saved':'Storage unavailable')
-$('#reset').onclick=()=>{active.config=basePreset(active.selected);if(active.collectionPresets)active.collectionPresets[active.selected]=active.config;apply()}
+$('#reset').onclick=()=>{active.config=basePreset(storeKey(active));if(active.collectionPresets)active.collectionPresets[active.selected]=active.config;apply()}
 $('#copy').onclick=async()=>{
  const t=JSON.stringify(Object.fromEntries(stages.map(o=>[o.el.id,o.collectionPresets?Object.fromEntries(o.collectionPresets.map((c,j)=>[products[j].id,c])):o.config])),null,2)
  try{await navigator.clipboard.writeText(t);say('All presets copied')}catch{prompt('Lighting presets',t)}
